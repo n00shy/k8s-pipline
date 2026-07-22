@@ -1,0 +1,152 @@
+# 🚀 DataFlow - DevOps Portfolio Project
+
+DataFlow is a full-stack task management application demonstrating a complete DevOps workflow using Docker, Jenkins, Kubernetes, and Docker Hub.
+
+---
+
+## 📌 Tech Stack
+
+- Frontend: React + Vite
+- Backend: Node.js + Express
+- Database: MongoDB
+- Docker & Docker Compose
+- Jenkins
+- Kubernetes (Minikube)
+- Docker Hub
+- Git & GitHub
+
+---
+
+## 📂 Project Structure
+
+```
+.
+├── backend/
+├── frontend/
+├── k8s/
+│   ├── backend.yml
+│   ├── backendsvc.yml
+│   ├── frontend.yml
+│   ├── frontendsvc.yml
+│   ├── mongo.yml
+│   └── mongosvc.yml
+├── docker-compose.yml
+├── Jenkinsfile
+└── README.md
+```
+
+---
+
+## ⚙️ CI/CD Pipeline
+
+The Jenkins pipeline performs the following steps:
+
+1. Checkout source code from GitHub.
+2. Build Docker images.
+3. Tag images using the Jenkins build number.
+4. Push images to Docker Hub.
+5. Update Kubernetes Deployments.
+6. Verify the deployment status.
+
+---
+
+## 🐳 Docker Images
+
+Backend
+
+```
+abdullahahmed1101076/dataflow-backend
+```
+
+Frontend
+
+```
+abdullahahmed1101076/dataflow-frontend
+```
+
+---
+
+## ☸️ Kubernetes Resources
+
+- Backend Deployment
+- Frontend Deployment
+- MongoDB Deployment
+- Backend Service
+- Frontend Service
+- MongoDB Service
+
+---
+
+## 🚀 Deploy
+
+Apply Kubernetes manifests:
+
+```bash
+kubectl apply -f k8s/
+```
+
+Check resources:
+
+```bash
+kubectl get all
+```
+
+---
+
+## 🔄 Update Application
+
+The Jenkins pipeline automatically:
+
+- Builds Docker images
+- Pushes images to Docker Hub
+- Updates Kubernetes Deployments
+- Waits for successful rollout
+
+---
+
+## 📊 Verify Deployment
+
+```bash
+kubectl get deployments
+kubectl get pods
+kubectl get services
+```
+
+---
+
+## 🖥️ CI/CD Architecture
+
+```
+Developer
+    │
+    ▼
+GitHub Repository
+    │
+    ▼
+Jenkins Pipeline
+    │
+    ├── Build Docker Images
+    ├── Push to Docker Hub
+    └── Deploy to Kubernetes
+                │
+                ▼
+          Minikube Cluster
+        ├── Frontend Pod
+        ├── Backend Pod
+        └── MongoDB Pod
+```
+
+---
+
+## 👨‍💻 Author
+
+**Abdullah Ahmed**
+
+- GitHub: https://github.com/n00shy
+- LinkedIn: https://linkedin.com/in/n00shy
+
+---
+
+## 📄 License
+
+This project is for learning and portfolio purposes.
