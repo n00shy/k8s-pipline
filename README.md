@@ -1,4 +1,4 @@
-# ☸️ Kubernetes CI/CD Pipeline
+# ☸️ Kubernetes Jenkins Pipeline
 
 A hands-on Kubernetes deployment project focused on integrating container delivery with Kubernetes workloads and CI/CD automation.
 
@@ -35,19 +35,24 @@ Application
 
 - Kubernetes
 - Docker
-- GitHub Actions / CI/CD
+- Jenkins
 - Linux
 - YAML
 
 ## ☸️ Useful commands
 
 ```bash
-kubectl apply -f .
+kubectl apply -f k8s/
 kubectl get pods
 kubectl get deployments
 kubectl get services
 kubectl rollout status deployment/<name>
 ```
+
+## ⚠️ Current limitations
+
+- The backend manifest does not set the JWT secrets the application needs for login.
+- MongoDB has no persistent volume, so data is lost when the pod is replaced.
 
 ## 👨‍💻 Author
 
