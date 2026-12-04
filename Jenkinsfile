@@ -14,6 +14,29 @@ pipeline {
             }
         }
 
+        stage('Prepare Runtime Secrets') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'dataflow-jwt-secret', variable: 'JWT_SECRET'),
+                    string(credentialsId: 'dataflow-jwt-refresh-secret', variable: 'JWT_REFRESH_SECRET')
+                ]) {
+                    sh '''
+                        umask 077
+                        cat > backend/.env <<EOF
+NODE_ENV=production
+PORT=5000
+MONGODB_URI=mongodb://mongo:27017/dataflow
+JWT_SECRET=$JWT_SECRET
+JWT_EXPIRES_IN=15m
+JWT_REFRESH_SECRET=$JWT_REFRESH_SECRET
+JWT_REFRESH_EXPIRES_IN=7d
+FRONTEND_URL=http://localhost:3000
+EOF
+                    '''
+                }
+            }
+        }
+
         stage('Build Images') {
             steps {
                 sh '''
