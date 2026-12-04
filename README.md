@@ -49,10 +49,19 @@ kubectl get services
 kubectl rollout status deployment/<name>
 ```
 
-## ⚠️ Current limitations
+## 🔑 Required secrets
 
-- The backend manifest does not set the JWT secrets the application needs for login.
-- MongoDB has no persistent volume, so data is lost when the pod is replaced.
+Local Compose: copy `backend/.env.example` to `backend/.env` and set new random values.
+
+Jenkins: add Secret Text credentials `dataflow-jwt-secret` and `dataflow-jwt-refresh-secret`.
+
+Kubernetes, once before applying the manifests:
+
+```bash
+kubectl create secret generic backend-secret \
+  --from-literal=JWT_SECRET="$(openssl rand -hex 32)" \
+  --from-literal=JWT_REFRESH_SECRET="$(openssl rand -hex 32)"
+```
 
 ## 👨‍💻 Author
 

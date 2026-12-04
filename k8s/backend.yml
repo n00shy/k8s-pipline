@@ -26,6 +26,18 @@ spec:
 
         env:
 
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: backend-secret
+              key: JWT_SECRET
+
+        - name: JWT_REFRESH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: backend-secret
+              key: JWT_REFRESH_SECRET
+
         - name: MONGODB_URI
           value: mongodb://mongo:27017/dataflow
 
